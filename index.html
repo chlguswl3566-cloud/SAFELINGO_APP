@@ -121,6 +121,7 @@ nav a.on .ms{font-variation-settings:'FILL' 1}
 @keyframes mwave{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-5deg)}}
 @keyframes hibub{0%{opacity:0;transform:translateY(6px) scale(.8)}12%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.greetm.anim .masc,.greetm.anim .hi{animation:none}.greetm .hi{opacity:0}}
+.certno{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:#ffffff1f}.certno .ms{font-size:28px}
 .masc{user-select:none;-webkit-user-select:none;pointer-events:none;-webkit-user-drag:none;display:inline-block}
 .mrow{display:flex;align-items:flex-end;gap:6px;margin-top:8px}.mrow .masc{flex:none}
 .bub{position:relative;flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 13px;font-size:15px;line-height:1.45;font-weight:600;margin-bottom:16px;box-shadow:0 2px 0 var(--line)}
@@ -200,7 +201,7 @@ td.n{text-align:right;white-space:nowrap}
     <a href="#home" data-r="home"><span class="ms">home</span>홈</a>
     <a href="#learn" data-r="learn"><span class="ms">school</span>안전학습</a>
     <a href="#quiz" data-r="quiz"><span class="ms">fact_check</span>안전평가</a>
-    <a href="#passport" data-r="passport"><span class="ms">verified_user</span>안전패스</a>
+    <a href="#passport" data-r="passport"><span class="ms">verified_user</span>이수증</a>
     <a href="#admin" data-r="admin"><span class="ms">monitoring</span>관리자</a>
   </nav>
 </div>
@@ -520,7 +521,7 @@ function vQuiz(){
    <h2 style="font-size:20px;margin-top:10px">${now.getFullYear()}년 ${qtr}분기 특별안전보건교육 평가</h2><div class="sub">조선업 화재·폭발 예방 · 5문항 · 70점 이상 합격</div>
    ${Q.phase==='q'?`<div class="row" style="margin-top:10px"><div class="bar" style="flex:1"><i style="width:${(Q.i+1)/5*100}%"></i></div><b style="font-size:13px;color:var(--ordd)">문항 ${Q.i+1}/5</b></div>`:''}</div>`;
   if(Q.phase==='intro'){
-    if(S.signed)return head+`<div class="card" style="text-align:center"><span class="ms fill" style="font-size:54px;color:var(--gr);width:auto">task_alt</span><h3 style="font-size:20px;margin:6px 0">이수 완료 · ${S.signed.score}점</h3><p class="mut" style="margin:0 0 14px">${esc(S.signed.time)} 전자서명 제출됨<br>인증코드 #${esc(S.signed.code)}</p><a class="btn bd" href="#passport" style="text-decoration:none">${ms('verified_user')}안전패스에서 확인</a><button class="btn bo" style="margin-top:12px" data-act="qstart">${ms('replay')}다시 응시 (시연)</button></div>`;
+    if(S.signed)return head+`<div class="card" style="text-align:center"><span class="ms fill" style="font-size:54px;color:var(--gr);width:auto">task_alt</span><h3 style="font-size:20px;margin:6px 0">이수 완료 · ${S.signed.score}점</h3><p class="mut" style="margin:0 0 14px">${esc(S.signed.time)} 전자서명 제출됨<br>인증코드 #${esc(S.signed.code)}</p><a class="btn bd" href="#passport" style="text-decoration:none">${ms('verified_user')}이수증에서 확인</a><button class="btn bo" style="margin-top:12px" data-act="qstart">${ms('replay')}다시 응시 (시연)</button></div>`;
     return head+`<div class="card">${say2('learn','70점 이상이면 합격! 합격하면 <b>전자서명</b>까지 바로 끝나요.',80)}<h3 style="font-size:17px;margin:14px 0 8px">응시 안내</h3>
       <div class="mem">${ms('timer')}<span>제한시간 10분 · 문항당 20점</span></div>
       <div class="mem">${ms('translate')}<span>모든 문항에 ${S.lang==='ko'?'모국어':esc(lang().n)} 자막이 함께 나와요</span></div>
@@ -594,11 +595,11 @@ function vPassport(){
   const fixed=S.review&&S.review.right===3;
   const nx=new Date(new Date().getFullYear(),new Date().getMonth()+1,10);const dd=Math.ceil((nx-new Date())/864e5);
   const weakTopics=S.signed&&S.signed.wrong&&S.signed.wrong.length?S.signed.wrong.map(i=>QZ[i].topic):[];
-  return `<div class="card row" style="padding:12px 14px;background:var(--soft)"><span style="width:10px;height:10px;border-radius:50%;background:var(--gr);flex:none"></span><b style="font-size:13.5px;flex:1">거제 조선소 현장 출입 인증 활성</b><span class="mut" style="font-size:12px">유효 ${new Date().getFullYear()}.12.31</span></div>
-  <section class="pp"><div class="between"><div><div class="disp" style="font-size:20px">SAFETY PASSPORT</div><div class="mut" style="font-size:12px">조선해양 안전보건 이수증 · Digital</div></div>
+  return `<div class="card row" style="padding:12px 14px;background:var(--soft)"><span style="width:10px;height:10px;border-radius:50%;background:var(--gr);flex:none"></span><b style="font-size:13.5px;flex:1">법정 안전교육 이수 확인됨</b><span class="mut" style="font-size:12px">유효 ${new Date().getFullYear()}.12.31</span></div>
+  <section class="pp"><div class="between"><div><div class="disp" style="font-size:20px">디지털 이수증</div><div class="mut" style="font-size:12px">조선해양 안전보건교육 · Safety Certificate</div></div>
    <span class="chip ${S.signed?'c-gr':'c-or'}">${S.signed?'100% 이수':'평가 1건 대기'}</span></div>
    <div class="row" style="margin-top:14px">${avatar('Le Van Hai','#c2410c','🇻🇳')}<div><div class="disp" style="font-size:20px">Le Van Hai</div><div class="mut" style="font-size:12.5px">베트남 · 선체용접 3팀 · 건조 2독 · 사번 SNG-2024-082</div></div></div>
-   <div class="qrbox"><div id="qrwrap">${qrSvg(qrSeed)}</div><div><b style="color:var(--ordd)" class="row">${ms('qr_code_scanner')}현장 게이트 패스</b><div class="mut" style="font-size:12.5px;margin-top:2px">출입 태그 시 안전교육 이수 자격을 확인합니다</div><div style="font-size:12.5px;font-weight:700;color:var(--ord);margin-top:4px">코드 갱신 <span id="qrleft">${Math.floor(qrLeft/60)}:${String(qrLeft%60).padStart(2,'0')}</span></div></div></div>
+   <div class="certno">${ms('description')}<div><b>이수증 번호 SL-2026-0082</b><div class="mut" style="font-size:12.5px;margin-top:2px">교육 이력과 전자서명이 이 번호로 관리자 화면에 함께 기록돼요</div></div></div>
    <div class="stats"><div class="mut">법정교육<b>${S.signed?'의무 충족':'1건 남음'}</b></div><div class="mut">고용보험 환급<b style="color:${S.signed?'#6ee7b7':'#fdba74'}">${S.signed?'요건 충족':'평가 대기'}</b></div><div class="mut">안전 마일리지<b>${S.points.toLocaleString()} pt</b></div></div></section>
 
   <div class="between"><h3 class="hd">AI 취약영역 진단</h3><span class="chip c-or">개인별 분석</span></div>
@@ -723,7 +724,7 @@ function openModal(html,lock=false){$('#mroot').innerHTML=`<div class="scrim" ${
 function closeModal(){$('#mroot').innerHTML=''}
 
 /* ---------- 라우팅 ---------- */
-const VIEWS={home:[vHome,'HOME'],learn:[vLearn,'LEARN'],quiz:[vQuiz,'QUIZ & SIGN'],passport:[vPassport,'PASSPORT'],admin:[vAdmin,'ADMIN']};
+const VIEWS={home:[vHome,'HOME'],learn:[vLearn,'LEARN'],quiz:[vQuiz,'QUIZ & SIGN'],passport:[vPassport,'CERTIFICATE'],admin:[vAdmin,'ADMIN']};
 const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'home'};
 function render(){
   const r=route();
@@ -738,7 +739,7 @@ function render(){
   window.mountSafetyShip?.(r==='home'?{done:S.todayDone}:null);
   if(r==='quiz'&&Q.phase==='result'&&Q.score>=70)initPad();
   if(r==='quiz'&&Q.phase==='q'){tickQuiz();if(!qTimer)qTimer=setInterval(tickQuiz,1000)}
-  if(r==='passport'&&!qrT)qrT=setInterval(tickQR,1000);
+  
 }
 function notis(){
   const n=[{i:'air',t:'강풍 주의보 (8.2m/s) — 고소작업 안전고리 2중 체결',s:U.wind}];
