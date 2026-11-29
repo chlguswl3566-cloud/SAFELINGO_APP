@@ -589,7 +589,7 @@ function vPassport(){
   return `<div class="card row" style="padding:12px 14px;background:var(--soft)"><span style="width:10px;height:10px;border-radius:50%;background:var(--gr);flex:none"></span><b style="font-size:13.5px;flex:1">거제 조선소 현장 출입 인증 활성</b><span class="mut" style="font-size:12px">유효 ${new Date().getFullYear()}.12.31</span></div>
   <section class="pp"><div class="between"><div><div class="disp" style="font-size:20px">SAFETY PASSPORT</div><div class="mut" style="font-size:12px">조선해양 안전보건 이수증 · Digital</div></div>
    <span class="chip ${S.signed?'c-gr':'c-or'}">${S.signed?'100% 이수':'평가 1건 대기'}</span></div>
-   <div class="row" style="margin-top:14px">${avatar('Arjun Patel','#c2410c','🇮🇳')}<div><div class="disp" style="font-size:20px">Arjun Patel</div><div class="mut" style="font-size:12.5px">인도 · 선체용접 3팀 · 건조 2독 · 사번 SNG-2024-082</div></div></div>
+   <div class="row" style="margin-top:14px">${avatar('Le Van Hai','#c2410c','🇻🇳')}<div><div class="disp" style="font-size:20px">Le Van Hai</div><div class="mut" style="font-size:12.5px">베트남 · 선체용접 3팀 · 건조 2독 · 사번 SNG-2024-082</div></div></div>
    <div class="qrbox"><div id="qrwrap">${qrSvg(qrSeed)}</div><div><b style="color:var(--ordd)" class="row">${ms('qr_code_scanner')}현장 게이트 패스</b><div class="mut" style="font-size:12.5px;margin-top:2px">출입 태그 시 안전교육 이수 자격을 확인합니다</div><div style="font-size:12.5px;font-weight:700;color:var(--ord);margin-top:4px">코드 갱신 <span id="qrleft">${Math.floor(qrLeft/60)}:${String(qrLeft%60).padStart(2,'0')}</span></div></div></div>
    <div class="stats"><div class="mut">법정교육<b>${S.signed?'의무 충족':'1건 남음'}</b></div><div class="mut">고용보험 환급<b style="color:${S.signed?'#6ee7b7':'#fdba74'}">${S.signed?'요건 충족':'평가 대기'}</b></div><div class="mut">안전 마일리지<b>${S.points.toLocaleString()} pt</b></div></div></section>
 
@@ -630,14 +630,14 @@ const T0=Date.now();
 function vAdmin(){
   const signed=S.signed?1:0;
   const done=1168+signed,total=1240,rate=(done/total*100).toFixed(1),pending=18-signed;
-  const nats=[['🇻🇳','베트남',520,510],['🇮🇩','인도네시아',310,295],['🇺🇿','우즈베키스탄',220,200],['🌐','기타 (인도·필리핀·네팔)',190,163+signed]];
+  const nats=[['🇻🇳','베트남',520,509+signed],['🇮🇩','인도네시아',310,295],['🇺🇿','우즈베키스탄',220,200],['🌐','기타 (인도·필리핀·네팔)',190,164]];
   const mine=S.feed.map(f=>{
     if(f.kind==='sos')return '';
     const ok=f.kind==='judge'?(!f.miss.length||f.fixed):f.kind!=='fail';const lab=f.kind==='judge'?(!f.miss.length?'AI 판단 4/4':`AI 판단 ${4-f.miss.length}/4${f.fixed?' → 보완':''}`):f.kind==='sign'?`서명완료 (${f.score}점)`:f.kind==='lesson'?`학습완료 (${f.score}%)`:`재응시 필요 (${f.score}점)`;
-    return `<div class="feed">${avatar('Arjun Patel','#c2410c','🇮🇳')}<div style="flex:1"><div class="row" style="gap:6px"><b class="ellip">Arjun Patel</b><span class="chip c-blue">선체용접</span></div><div class="mut ellip" style="font-size:12.5px">${esc(f.c)} · ${ago(f.at)}</div></div><div style="text-align:right;flex:none"><span class="chip ${ok?'c-gr':'c-red'}">${ms(f.kind==='judge'?'psychology':ok?(f.kind==='sign'?'draw':'school'):'refresh')}${esc(lab)}</span>${f.code?`<div class="mut" style="font-size:11.5px;margin-top:3px">#${esc(f.code)}</div>`:''}</div></div>`}).join('');
+    return `<div class="feed">${avatar('Le Van Hai','#c2410c','🇻🇳')}<div style="flex:1"><div class="row" style="gap:6px"><b class="ellip">Le Van Hai</b><span class="chip c-blue">선체용접</span></div><div class="mut ellip" style="font-size:12.5px">${esc(f.c)} · ${ago(f.at)}</div></div><div style="text-align:right;flex:none"><span class="chip ${ok?'c-gr':'c-red'}">${ms(f.kind==='judge'?'psychology':ok?(f.kind==='sign'?'draw':'school'):'refresh')}${esc(lab)}</span>${f.code?`<div class="mut" style="font-size:11.5px;margin-top:3px">#${esc(f.code)}</div>`:''}</div></div>`}).join('');
   const base=BASEFEED.map(f=>`<div class="feed">${avatar(f.n,f.col,f.f)}<div style="flex:1"><div class="row" style="gap:6px"><b class="ellip">${esc(f.n)}</b><span class="chip c-blue">${esc(f.job)}</span></div><div class="mut ellip" style="font-size:12.5px">${esc(f.c)} · ${ago(T0-f.m*60000)}</div></div><div style="text-align:right;flex:none"><span class="chip ${f.code?'c-gr':'c-red'}">${ms(f.code?'draw':'refresh')}${f.code?`서명완료 (${f.score}점)`:`재응시 필요 (${f.score}점)`}</span><div class="mut" style="font-size:11.5px;margin-top:3px">${f.code?'#'+f.code:'서명 대기중'}</div></div></div>`).join('');
   const sos=S.sos?`<div class="sosbar" style="${S.sos.status==='ack'?'background:#334155;box-shadow:0 4px 0 #0f172a':''}"><div class="row">${ms('e911_emergency','fill')}<b style="font-size:17px">${S.sos.status==='ack'?'긴급 호출 처리 중':'긴급 SOS 수신'}</b><span class="chip" style="background:rgba(255,255,255,.2);color:#fff;margin-left:auto">${ago(S.sos.at)}</span></div>
-     <p style="margin:6px 0 10px;font-size:14px">Arjun Patel (인도 · 선체용접 3팀) · 건조 2독 · 모국어: 힌디어/영어</p>
+     <p style="margin:6px 0 10px;font-size:14px">Le Van Hai (베트남 · 선체용접 3팀) · 건조 2독 · 모국어: 베트남어</p>
      ${S.sos.status==='ack'?`<button class="btn bo" data-act="sosclose">${ms('check')}조치 완료로 종료</button>`:`<button class="btn bo" data-act="sosack" style="color:var(--redd)">${ms('directions_run')}확인 · 출동 지시</button>`}</div>`:'';
   return `${sos}<div class="card between" style="background:var(--soft)"><div class="row"><span style="width:12px;height:12px;border-radius:50%;background:var(--gr);flex:none"></span><div><h3 style="font-size:18px">거제조선소 안전본부 1현장</h3><div class="mut" style="font-size:12.5px">${new Date().getMonth()+1}월 정기 외국인 안전교육 관리</div></div></div><button class="ibtn" style="background:var(--soft2)" data-act="sync" aria-label="새로고침">${ms('sync')}</button></div>
   <div class="between"><h3 class="hd">핵심 안전·행정 지표</h3><span class="mut" style="font-size:12px">실시간 집계</span></div>
@@ -655,17 +655,17 @@ function vAdmin(){
   <div class="card" style="background:var(--soft)"><div class="row" style="align-items:flex-start"><div class="aicon" style="background:var(--or)">${ms('campaign')}</div><div><h3 style="font-size:17px">미이수자 ${pending}명 일괄 독려</h3><p class="mut" style="font-size:13px;margin:2px 0 0">작업자별 모국어(VN·ID·UZ·EN) 독려 메시지와 학습 링크 포함</p></div></div>
    <button class="btn bp" style="margin-top:14px" data-act="push" ${S.pushed?'disabled':''}>${ms(S.pushed?'task_alt':'send')}${S.pushed?'발송 완료 (근로자 앱 알림 확인)':'원터치 모국어 알림 발송'}</button></div>
   <button class="btn bo" data-act="reset">${ms('restart_alt')}시연 처음부터 다시 (데이터 초기화)</button>
-  <p class="demo">근로자 수·이수율·환급액은 시연용 예시 데이터이며, Arjun의 활동만 실시간 반영됩니다.</p>`;
+  <p class="demo">근로자 수·이수율·환급액은 시연용 예시 데이터이며, Hai의 활동만 실시간 반영됩니다.</p>`;
 }
 
 /* ---------- 홈 ---------- */
 function vHome(){
   const days=['월','화','수','목','금','토'];
-  const team=[['Nguyen Van','용접 2반','보호구 점검 및 서약 완료',1,'#0e7490','🇻🇳'],['Rustam','도장 1반','가스측정 교육 수료',1,'#0369a1','🇺🇿'],['Budi','배관 1반','고소작업 교육 수료',1,'#7c3aed','🇮🇩'],['Joseph','비계 2반','크레인 신호 교육 수료',1,'#15803d','🇵🇭'],['Arjun (나)','용접 3반',S.todayDone?'밀폐구역 학습 완료':'오늘 학습 남음',S.todayDone,'#c2410c','🇮🇳']];
+  const team=[['Nguyen Van','용접 2반','보호구 점검 및 서약 완료',1,'#0e7490','🇻🇳'],['Rustam','도장 1반','가스측정 교육 수료',1,'#0369a1','🇺🇿'],['Budi','배관 1반','고소작업 교육 수료',1,'#7c3aed','🇮🇩'],['Joseph','비계 2반','크레인 신호 교육 수료',1,'#15803d','🇵🇭'],['Hai (나)','용접 3반',S.todayDone?'밀폐구역 학습 완료':'오늘 학습 남음',S.todayDone,'#c2410c','🇻🇳']];
   const doneN=team.filter(t=>t[3]).length;
   const sosState=S.sos?(S.sos.status==='ack'?'관리자가 확인하고 출동 중':'관리자에게 전송됨 · 확인 대기'):'';
   return `<section class="card"><div class="between" style="align-items:flex-start"><div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip c-blue">거제 조선소</span><span class="mut" style="font-size:12px">건조 2독 · 선체용접</span></div>
-    <h1 style="font-size:21px;margin-top:6px">안녕하세요, <span style="color:var(--ordd)">Arjun</span>님!</h1>${sub(U.greet)}</div>
+    <h1 style="font-size:21px;margin-top:6px">안녕하세요, <span style="color:var(--ordd)">Hai</span>님!</h1>${sub(U.greet)}</div>
     ${masc('hello',88,'margin:-8px -8px -14px 0;flex:none')}</div>
    <div class="alert"><div class="aicon" style="background:var(--redd)">${ms('air')}</div><div style="flex:1"><div class="between"><b style="color:var(--redd)">강풍 주의보 (8.2m/s)</b><span class="chip c-red">위험</span></div>
     <div style="font-size:14px;margin-top:2px">고소 비계 작업 시 안전고리 2중 체결 필수</div>${sub(U.wind)}
@@ -765,7 +765,7 @@ const ACT={
  qnext:()=>{if(Q.i<4){Q.i++;render();scrollTo(0,0)}else finishQuiz()},
  sigclear:()=>{initPad();const c=$('#sig');c.getContext('2d').clearRect(0,0,c.width,c.height);$('#sigph').style.display='grid';$('#sigsend').disabled=true},
  sigsend:()=>{
-  const now=new Date();const code='IN-'+String(1000+Math.floor(Math.random()*9000));
+  const now=new Date();const code='VN-'+String(1000+Math.floor(Math.random()*9000));
   S.signed={score:Q.score,time:fmt(now),code,wrong:Q.wrong};
   S.records=S.records.filter(r=>r.c!=='조선업 화재·폭발 예방');
   S.records.unshift({c:'조선업 화재·폭발 예방',d:'특별안전보건교육 평가 · 전자서명 제출',score:Q.score,date:day(now),tag:'전자서명 제출 · #'+code,i:'local_fire_department'});
@@ -778,15 +778,15 @@ const ACT={
  cert:a=>{const r=[...S.records,...BASEREC][+a.dataset.k];
   openModal(`<div class="mhead"><h3>전자 이수증</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div>
    <div class="cert"><div class="mut" style="font-size:12px;letter-spacing:.04em">SAFELINGO · 안전보건교육 이수증</div><h3 style="font-size:20px;margin:10px 0 4px">${esc(r.c)}</h3><div class="mut" style="font-size:13px">${esc(r.d)}</div>
-   <table style="margin-top:14px"><tr><th>성명</th><td>Arjun Patel (SNG-2024-082)</td></tr><tr><th>소속</th><td>선체용접 3팀 · 건조 2독</td></tr><tr><th>점수</th><td>${r.score}점 (합격)</td></tr><tr><th>이수일</th><td>${esc(r.date)}</td></tr><tr><th>비고</th><td>${esc(r.tag)}</td></tr></table>
+   <table style="margin-top:14px"><tr><th>성명</th><td>Le Van Hai (SNG-2024-082)</td></tr><tr><th>소속</th><td>선체용접 3팀 · 건조 2독</td></tr><tr><th>점수</th><td>${r.score}점 (합격)</td></tr><tr><th>이수일</th><td>${esc(r.date)}</td></tr><tr><th>비고</th><td>${esc(r.tag)}</td></tr></table>
    <p class="mut" style="font-size:12px;margin:12px 0 0">시연용 이수증 미리보기입니다.</p></div>`)},
  crane:()=>{const sg=[['arrow_upward','올려!','집게손가락을 위로 하고 작은 원을 그린다',['Kéo lên!','Naikkan!','Ko\'tar!','Hoist up!']],['arrow_downward','내려!','팔을 아래로 뻗고 집게손가락으로 작은 원을 그린다',['Hạ xuống!','Turunkan!','Tushir!','Lower!']],['front_hand','비상정지!','양손을 들어 크게 좌우로 흔든다',['Dừng khẩn cấp!','Berhenti darurat!','Favqulodda to\'xta!','Emergency stop!']]];
   openModal(`<div class="mhead"><h3>크레인 수신호 3초 복습</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div>${sg.map(s=>`<div class="mem" style="align-items:center"><div class="aicon" style="background:var(--navy);width:52px;height:52px;border-radius:14px">${ms(s[0])}</div><div style="flex:1"><b style="font-size:17px">${s[1]}</b>${sub(s[3])}<div class="mut" style="font-size:12.5px">${s[2]}</div></div><button class="ibtn" style="background:#fff" data-act="say" data-t="${s[1]}" aria-label="듣기">${ms('volume_up')}</button></div>`).join('')}<p class="demo">현장 신호수 지정 기준을 따르세요. 공정별 내용은 안전관리자와 협의해 확정합니다.</p>`)},
  soscancel:()=>{clearInterval(sosT);closeModal();toast('긴급 호출을 취소했어요')},
- sosack:()=>{S.sos.status='ack';save();render();toast('Arjun에게 "확인, 출동 중" 알림을 보냈어요')},
+ sosack:()=>{S.sos.status='ack';save();render();toast('Hai에게 "확인, 출동 중" 알림을 보냈어요')},
  sosclose:()=>{S.sos=null;save();render()},
  sync:()=>{render();toast('최신 데이터로 동기화했어요')},
- ledger:()=>{const rows=[...S.feed.filter(f=>f.kind==='sign').map(f=>['Arjun Patel','🇮🇳','화재·폭발 예방',f.score,'#'+f.code]),...BASEFEED.filter(f=>f.code).map(f=>[f.n,f.f,f.c,f.score,'#'+f.code])];
+ ledger:()=>{const rows=[...S.feed.filter(f=>f.kind==='sign').map(f=>['Le Van Hai','🇻🇳','화재·폭발 예방',f.score,'#'+f.code]),...BASEFEED.filter(f=>f.code).map(f=>[f.n,f.f,f.c,f.score,'#'+f.code])];
   openModal(`<div class="mhead"><h3>교육 실시대장 (미리보기)</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div><p class="mut" style="font-size:13px;margin-top:0">${day(new Date())} · 거제조선소 1현장 · 최근 서명 ${rows.length}건</p><div class="scroll"><table><tr><th>성명</th><th>과정</th><th class="n">점수</th><th>서명</th></tr>${rows.map(r=>`<tr><td>${r[1]} ${esc(r[0])}</td><td>${esc(r[2])}</td><td class="n">${r[3]}</td><td>${esc(r[4])}</td></tr>`).join('')}</table></div><p class="demo">실제 공단 제출 양식과 PDF 출력은 연동 단계에서 확정합니다.</p>`)},
  submit:()=>{S.submitted=true;save();render();toast('제출 대기열에 등록했어요 (시연 — 실제 발송 없음)')},
  push:()=>{S.pushed=true;save();render();toast('모국어 독려 알림을 보냈어요 — 홈의 알림 아이콘에서 확인')},
